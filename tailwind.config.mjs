@@ -14,12 +14,20 @@ export default {
       sans: ["DM Sans", "sans-serif"],
     },
     extend: {
+      borderWidth: {
+        1: "1px" /** 1px */,
+      },
+
       colors: {
         /** Navigation, Hex: #000000 */
         black: "rgb(0, 0, 0, <alpha-value>)",
+        /** Text, background. Hex: #FFFFFF */
+        white: "rgb(255, 255, 255, <alpha-value>)",
         gray: {
           /** Input background. Hex: #F2F2F2 */
-          100: "rgb(242, 242, 242, <alpha-value>)",
+          50: "rgb(242, 242, 242, <alpha-value>)",
+          /** Border. Hex: #F0F0F0 */
+          100: "rgb(240, 240, 240, <alpha-value>)",
           /** Date on posts. Hex: #B3B4BD */
           200: "rgb(179, 180, 189, <alpha-value>)",
           /** Text light. Hex: #878892 */
@@ -91,7 +99,7 @@ export default {
       "body-2xs": ["0.75rem", { lineHeight: "1rem" }],
 
       /** 18px size / 24px high / bold */
-      caption: ["1.125rem", { lineHeight: "1.5rem", fontWeight: "700" }],
+      caption: ["1.125rem", { lineHeight: "1.5rem", fontWeight: "500" }],
       /** 12px size / 16px high / bold */
       button: ["0.75rem", { lineHeight: "1rem", fontWeight: "700" }],
     },

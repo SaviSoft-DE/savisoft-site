@@ -1,24 +1,19 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<'a'> & {
+  dark?: boolean;
+};
 
-const { href, class: className, ...props } = Astro.props;
+const { href, class: className, dark = false, ...props } = Astro.props;
 
 const { pathname } = Astro.url;
 const isActive = href === pathname || href === pathname.replace(/\/$/, '');
+const baseClasses = `inline-block no-underline text-caption transition-colors`;
+const desktopClasses = `${baseClasses} text-black hover:text-green-400 ${isActive ? 'text-green-400' : ''}`;
+const mobileClasses = `${baseClasses} text-white hover:text-black ${isActive ? 'text-black' : ''}`;
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
+<a href={href} class={dark ? desktopClasses : mobileClasses} {...props}>
 	<slot />
 </a>
-<style>
-	a {
-		display: inline-block;
-		text-decoration: none;
-	}
-	a.active {
-		font-weight: bolder;
-		text-decoration: underline;
-	}
-</style>
