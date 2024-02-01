@@ -1,0 +1,31 @@
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "DM Sans";
+  font-style: light;
+  font-weight: 200;
+  src: url("DMSans-Light.ttf") format("ttf");
+}
+
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "DM Sans";
+  font-style: "normal";
+  font-weight: 400;
+  src: url("DMSans-Regular.ttf") format("ttf");
+}
+
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "DM Sans";
+  font-style: "medium";
+  font-weight: 500;
+  src: url("DMSans-Medium.ttf") format("ttf");
+}
+
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "DM Sans";
+  font-style: "bold";
+  font-weight: 700;
+  src: url("DMSans-Bold.ttf") format("ttf");
+}
