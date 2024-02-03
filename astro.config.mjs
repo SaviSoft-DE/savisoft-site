@@ -11,6 +11,7 @@ export default defineConfig({
     mdx(),
     sitemap(),
     tailwind({
+      applyBaseStyles: false,
       nesting: true,
     }),
   ],

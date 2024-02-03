@@ -59,7 +59,7 @@ export default {
         },
         pink: {
           /** Mareque background. Hex: #FFC2B5 */
-          100: "rgb(240, 154, 40, <alpha-value>)",
+          100: "rgb(255, 194, 181, <alpha-value>)",
         },
       },
     },

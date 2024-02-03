@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import '../styles/tailwind.css'
 
 type Props = {
   description: string;
@@ -22,7 +23,7 @@ const { title, description } = Astro.props;
   <body>
     <Header />
   </body>
-  <main>
+  <main class="max-w-screen-xl m-auto">
     <slot />
   </main>
   <Footer />
