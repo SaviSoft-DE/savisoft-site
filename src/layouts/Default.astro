@@ -20,11 +20,11 @@ const { title, description } = Astro.props;
       description={description}
     />
   </head>
-  <body>
+  <body class="text-gray-500">
     <Header />
+    <main class="max-w-screen-xl m-auto">
+      <slot />
+    </main>
+    <Footer />
   </body>
-  <main class="max-w-screen-xl m-auto">
-    <slot />
-  </main>
-  <Footer />
 </html>

@@ -42,12 +42,13 @@ export default {
           100: "rgb(235, 245, 243, <alpha-value>)",
           /** Gradient background ligth. Hex: #56DC8C */
           200: "rgb(86, 220, 140, <alpha-value>)",
+          300: "rgb(86, 210, 164, <alpha-value>)" /** #52D2A4 */,
           /** Main (titles, accent). Hex: #2BB49B */
-          300: "rgb(44, 181, 156, <alpha-value>)",
+          400: "rgb(44, 181, 156, <alpha-value>)",
           /** Gradient background dark. Hex: #17BB8E */
-          400: "rgb(23, 187, 142, <alpha-value>)",
+          500: "rgb(23, 187, 142, <alpha-value>)",
           /** Icon (eg. envelop fron email input). Hex: #1A6E5E */
-          500: "rgb(26, 110, 94, <alpha-value>)",
+          600: "rgb(26, 110, 94, <alpha-value>)",
         },
         orange: {
           /** Background. Hex: #FFEEE1 */
