@@ -1,4 +1,6 @@
 ---
+import '~/styles/font.css';
+
 interface Props {
 	title: string;
 	description: string;
@@ -17,7 +19,10 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <meta name="generator" content={Astro.generator} />
 
 <!-- Font -->
-<link rel="stylesheet" href="/fonts/font.css" as="style"/>
+<link rel="preload" href="/fonts/DMSans-Light.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="preload" href="/fonts/DMSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="preload" href="/fonts/DMSans-Medium.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="preload" href="/fonts/DMSans-Bold.ttf" as="font" type="font/ttf" crossorigin />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
