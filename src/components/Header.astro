@@ -2,7 +2,7 @@
 import HeaderLink from './HeaderLink.astro';
 ---
 
-<header class="px-4 py-2 md:py-4 xl:py-5 border-b-1 border-gray-50">
+<header class="bg-white px-4 py-2 md:py-4 xl:py-5 border-b-1 border-gray-50">
   <div class="max-w-screen-xl mx-auto flex items-center justify-between">
     <h2>
       <a href="/" aria-label="SaviSoft logo">
@@ -106,17 +106,17 @@ import HeaderLink from './HeaderLink.astro';
       paths[1].setAttribute('stroke-dashoffset', '-10');
       paths[2].setAttribute('stroke-dashoffset', '0');
       menu?.classList.add('-translate-x-full');
-      document.body.classList.remove('overflow-y-hidden', 'pr-4');
+      document.body.classList.remove('overflow-y-hidden', 'md:pr-4');
     } else {
       menuButton.setAttribute('aria-expanded', 'true');
       menuButton.setAttribute('aria-label', 'Close menu');
       svg.classList.add('rotate-45');
       paths[0].setAttribute('stroke-dashoffset', '-64px');
       paths[1].classList.add('rotate-90');
-      paths[1].setAttribute('stroke-dashoffset', '1');
+      paths[1].setAttribute('stroke-dashoffset', '0');
       paths[2].setAttribute('stroke-dashoffset', '-64px');
       menu?.classList.remove('-translate-x-full');
-      document.body.classList.add('overflow-y-hidden', 'pr-4');
+      document.body.classList.add('overflow-y-hidden', 'md:pr-4');
     }
   })
 </script>
