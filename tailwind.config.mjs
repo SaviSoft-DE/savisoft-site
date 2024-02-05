@@ -7,7 +7,7 @@ export default {
       sm: "560px",
       md: "640px",
       lg: "880px",
-      xl: "1100px",
+      xl: "1200px",
       xxl: "1320px",
       ultra: "1500px",
     },
