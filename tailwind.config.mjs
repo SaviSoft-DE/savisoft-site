@@ -9,6 +9,7 @@ export default {
       lg: "880px",
       xl: "1100px",
       xxl: "1320px",
+      ultra: "1500px",
     },
     fontFamily: {
       sans: ["DM Sans", "sans-serif"],
