@@ -106,7 +106,7 @@ import HeaderLink from './HeaderLink.astro';
       paths[1].setAttribute('stroke-dashoffset', '-10');
       paths[2].setAttribute('stroke-dashoffset', '0');
       menu?.classList.add('-translate-x-full');
-      document.body.classList.remove('overflow-y-hidden', 'md:pr-4');
+      document.documentElement.classList.remove('overflow-y-hidden', 'pr-4');
     } else {
       menuButton.setAttribute('aria-expanded', 'true');
       menuButton.setAttribute('aria-label', 'Close menu');
@@ -116,7 +116,7 @@ import HeaderLink from './HeaderLink.astro';
       paths[1].setAttribute('stroke-dashoffset', '0');
       paths[2].setAttribute('stroke-dashoffset', '-64px');
       menu?.classList.remove('-translate-x-full');
-      document.body.classList.add('overflow-y-hidden', 'md:pr-4');
+      document.documentElement.classList.add('overflow-y-hidden', 'pr-4');
     }
   })
 </script>

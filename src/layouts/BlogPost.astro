@@ -21,7 +21,12 @@ const { title, description } = Astro.props;
 		<Header />
 		<main class="max-w-screen-xl m-auto">
       <BackgroundMask />
-      <BreadCrumbs items={[{ label: title , url: '/blog/using-mdx' }]} />
+      <BreadCrumbs
+        items={[
+          { label: 'Blog' , url: '/blog' },
+          { label: title , url: '/blog/using-mdx' },
+        ]}
+      />
 
       <div class="px-4 mb-6 lg:flex lg:gap-8">
         <div class="mb-5 lg:w-[70%]">
@@ -29,20 +34,20 @@ const { title, description } = Astro.props;
         </div>
 
         <div class="lg:w-[30%] lg:relative">
-          <div class="py-5 max-w-[400px] mx-auto lg:py-0 lg:sticky">
+          <div class="py-5 max-w-[400px] lg:py-0 lg:sticky lg:top-4">
             <h3 class="text-green-400 text-h5 mb-2">Abonnieren Sie die Nachrichten</h3>
             <p class="text-gray-300">Geben Sie unten Ihre E-Mail-Adresse ein, um den Newsletter zu abonnieren</p>
 
             <form class="border-b-1 border-gray-200/30 my-4">
               <div>
                 <label for="email" class="text-gray-300 text-body-xs">Email</label>
-                <div class="flex bg-gray-50 rounded-lg py-2 pr-3">
+                <div class="flex bg-gray-50 rounded-lg py-2 pr-3 focus-within:outline-2 focus-within:outline-orange-200 focus-within:outline-offset-0 focus-within:outline">
                   <div class="py-2 px-4 border-r-1 border-gray-200/50">
                     <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M15 0.5H1.66667C0.75 0.5 0.00833333 1.25 0.00833333 2.16667L0 12.1667C0 13.0833 0.75 13.8333 1.66667 13.8333H15C15.9167 13.8333 16.6667 13.0833 16.6667 12.1667V2.16667C16.6667 1.25 15.9167 0.5 15 0.5ZM14.6667 4.04167L8.775 7.725C8.50833 7.89167 8.15833 7.89167 7.89167 7.725L2 4.04167C1.91644 3.99476 1.84327 3.93138 1.78491 3.85538C1.72655 3.77937 1.68422 3.69231 1.66048 3.59948C1.63674 3.50664 1.63209 3.40995 1.6468 3.31526C1.66151 3.22057 1.69528 3.12984 1.74607 3.04858C1.79686 2.96732 1.8636 2.89721 1.94227 2.8425C2.02094 2.78778 2.10989 2.74959 2.20375 2.73025C2.2976 2.7109 2.3944 2.71081 2.4883 2.72996C2.58219 2.74911 2.67122 2.78711 2.75 2.84167L8.33333 6.33333L13.9167 2.84167C13.9954 2.78711 14.0845 2.74911 14.1784 2.72996C14.2723 2.71081 14.3691 2.7109 14.4629 2.73025C14.5568 2.74959 14.6457 2.78778 14.7244 2.8425C14.8031 2.89721 14.8698 2.96732 14.9206 3.04858C14.9714 3.12984 15.0052 3.22057 15.0199 3.31526C15.0346 3.40995 15.0299 3.50664 15.0062 3.59948C14.9824 3.69231 14.9401 3.77937 14.8818 3.85538C14.8234 3.93138 14.7502 3.99476 14.6667 4.04167Z" fill="#1A6E5E"/>
                     </svg>
                   </div>
-                  <input class="flex-1 bg-transparent pl-3 text-gray-500 placeholder:text-gray-500/30" id="email" name="email" placeholder="test@gmail.com" type="email" />
+                  <input class="flex-1 bg-transparent outline-none pl-3 text-gray-500 placeholder:text-gray-500/30" id="email" name="email" placeholder="test@gmail.com" type="email" />
                 </div>
               </div>
               <button class="button button-primary my-3 w-full">Jetzt testen</button>
