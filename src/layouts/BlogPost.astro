@@ -1,86 +1,82 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
+import BackgroundMask from '~/components/BackgroundMask.astro';
+import BreadCrumbs from '~/components/BreadCrumbs.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
 import '~/styles/tailwind.css';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
-<html lang="en">
+<html lang="de" class="overflow-x-hidden">
 	<head>
 		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
 	</head>
 
-	<body>
+	<body class="text-gray-500">
 		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <img width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
+		<main class="max-w-screen-xl m-auto">
+      <BackgroundMask />
+      <BreadCrumbs items={[{ label: title , url: '/blog/using-mdx' }]} />
+
+      <div class="px-4 mb-6 lg:flex lg:gap-8">
+        <div class="mb-5 lg:w-[70%]">
+          <slot />
+        </div>
+
+        <div class="lg:w-[30%] lg:relative">
+          <div class="py-5 max-w-[400px] mx-auto lg:py-0 lg:sticky">
+            <h3 class="text-green-400 text-h5 mb-2">Abonnieren Sie die Nachrichten</h3>
+            <p class="text-gray-300">Geben Sie unten Ihre E-Mail-Adresse ein, um den Newsletter zu abonnieren</p>
+
+            <form class="border-b-1 border-gray-200/30 my-4">
+              <div>
+                <label for="email" class="text-gray-300 text-body-xs">Email</label>
+                <div class="flex bg-gray-50 rounded-lg py-2 pr-3">
+                  <div class="py-2 px-4 border-r-1 border-gray-200/50">
+                    <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15 0.5H1.66667C0.75 0.5 0.00833333 1.25 0.00833333 2.16667L0 12.1667C0 13.0833 0.75 13.8333 1.66667 13.8333H15C15.9167 13.8333 16.6667 13.0833 16.6667 12.1667V2.16667C16.6667 1.25 15.9167 0.5 15 0.5ZM14.6667 4.04167L8.775 7.725C8.50833 7.89167 8.15833 7.89167 7.89167 7.725L2 4.04167C1.91644 3.99476 1.84327 3.93138 1.78491 3.85538C1.72655 3.77937 1.68422 3.69231 1.66048 3.59948C1.63674 3.50664 1.63209 3.40995 1.6468 3.31526C1.66151 3.22057 1.69528 3.12984 1.74607 3.04858C1.79686 2.96732 1.8636 2.89721 1.94227 2.8425C2.02094 2.78778 2.10989 2.74959 2.20375 2.73025C2.2976 2.7109 2.3944 2.71081 2.4883 2.72996C2.58219 2.74911 2.67122 2.78711 2.75 2.84167L8.33333 6.33333L13.9167 2.84167C13.9954 2.78711 14.0845 2.74911 14.1784 2.72996C14.2723 2.71081 14.3691 2.7109 14.4629 2.73025C14.5568 2.74959 14.6457 2.78778 14.7244 2.8425C14.8031 2.89721 14.8698 2.96732 14.9206 3.04858C14.9714 3.12984 15.0052 3.22057 15.0199 3.31526C15.0346 3.40995 15.0299 3.50664 15.0062 3.59948C14.9824 3.69231 14.9401 3.77937 14.8818 3.85538C14.8234 3.93138 14.7502 3.99476 14.6667 4.04167Z" fill="#1A6E5E"/>
+                    </svg>
+                  </div>
+                  <input class="flex-1 bg-transparent pl-3 text-gray-500 placeholder:text-gray-500/30" id="email" name="email" placeholder="test@gmail.com" type="email" />
+                </div>
+              </div>
+              <button class="button button-primary my-3 w-full">Jetzt testen</button>
+            </form>
+
+            <div class="flex items-center justify-between">
+              <p class="font-bold">Teilen</p>
+
+              <button class="copy_url" aria-label="Copy blog post url">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 16.08C17.24 16.08 16.56 16.38 16.04 16.85L8.91 12.7C8.96 12.47 9 12.24 9 12C9 11.76 8.96 11.53 8.91 11.3L15.96 7.19C16.5 7.69 17.21 8 18 8C19.66 8 21 6.66 21 5C21 3.34 19.66 2 18 2C16.34 2 15 3.34 15 5C15 5.24 15.04 5.47 15.09 5.7L8.04 9.81C7.5 9.31 6.79 9 6 9C4.34 9 3 10.34 3 12C3 13.66 4.34 15 6 15C6.79 15 7.5 14.69 8.04 14.19L15.16 18.35C15.11 18.56 15.08 18.78 15.08 19C15.08 20.61 16.39 21.92 18 21.92C19.61 21.92 20.92 20.61 20.92 19C20.92 17.39 19.61 16.08 18 16.08Z" fill="#FF9A18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.copy_url')
+  button?.addEventListener('click', function (this: HTMLButtonElement) {
+    window.navigator.clipboard.writeText(window.location.href);
+    const that = this;
+    this.classList.add('opacity-50', 'cursor-not-allowed');
+    this.setAttribute('disabled', 'true');
+
+    setTimeout(() => {
+      that.classList.remove('opacity-50', 'cursor-not-allowed');
+      that.removeAttribute('disabled');
+    }, 3000);
+  });
+</script>

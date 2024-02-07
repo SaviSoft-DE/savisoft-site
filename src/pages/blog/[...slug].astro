@@ -14,7 +14,11 @@ type Props = CollectionEntry<'blog'>;
 const post = Astro.props;
 const { Content } = await post.render();
 ---
-
+<!-- https://source.unsplash.com/random/900×700/?fruit -->
 <BlogPost {...post.data}>
-	<Content />
+	<!-- <Content /> -->
+  <div>
+    <img class="aspect-video rounded-3xl" src="https://source.unsplash.com/random/900×700/?law" />
+    <p>Deutschland leidet aufgrund des demografischen Wandels und des Eintritts der Babyboomer-Generation in das Rentenalter unter einem akuten Fachkräftemangel. Dadurch kommt es in fast allen Berufsgruppen zu einem Mangel an qualifiziertem Personal, der der Wirtschaft zunehmend Chancen zur Erholung nimmt. Im Jahr 2022 gaben 72,7 % der befragten Unternehmen an, einen Fachkräftemangel zu haben.</p>
+  </div>
 </BlogPost>

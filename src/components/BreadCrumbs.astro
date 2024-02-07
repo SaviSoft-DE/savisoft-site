@@ -1,0 +1,42 @@
+---
+type Props = {
+  items: {
+    label: string;
+    url?: string;
+  }[];
+};
+
+const { items } = Astro.props;
+---
+
+<div class="text-body-xs px-4 pb-8 pt-5 flex flex-wrap gap-2">
+  <div class="flex items-center gap-2">
+    <a href="/" class="no-underline hover:underline">
+      Homepage
+    </a>
+    <span>
+      <svg width="4" height="7" viewBox="0 0 4 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path opacity="0.5" d="M3.64645 3.14645L0.853553 0.353553C0.538571 0.0385711 0 0.261654 0 0.707107V6.29289C0 6.73835 0.53857 6.96143 0.853553 6.64645L3.64645 3.85355C3.84171 3.65829 3.84171 3.34171 3.64645 3.14645Z" fill="#343434"/>
+      </svg>
+    </span>
+  </div>
+  {items.map((item, index) => (
+    <div class="flex items-center gap-2">
+      {index === items.length - 1 ? (
+        <span class="text-gray-500/50">{item.label}</span>
+      ) : (
+        <a href={item.url} class="no-underline hover:underline">
+          {item.label}
+        </a>
+      )}
+
+      {index < items.length - 1 ? (
+        <span>
+          <svg width="4" height="7" viewBox="0 0 4 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path opacity="0.5" d="M3.64645 3.14645L0.853553 0.353553C0.538571 0.0385711 0 0.261654 0 0.707107V6.29289C0 6.73835 0.53857 6.96143 0.853553 6.64645L3.64645 3.85355C3.84171 3.65829 3.84171 3.34171 3.64645 3.14645Z" fill="#343434"/>
+          </svg>
+        </span>
+      ) : null}
+    </div>
+  ))}
+</div>
