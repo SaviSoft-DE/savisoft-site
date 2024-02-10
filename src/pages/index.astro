@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import DefaultLayout from '../layouts/Default.astro';
 import Mareque from '../components/Mareque.astro';
@@ -156,7 +157,15 @@ const articles = json.data?.page.articles;
                 <div class="embla__slide">
                   <a class="no-underline group" href={`/blog/${article.slug}`}>
                     <figure class="bg-white p-4 rounded-3xl h-full flex flex-col">
-                      <img class="rounded-xl aspect-video" src={article.coverImage.url} alt="Blog 1" />
+                      <Image
+                        alt={article.title}
+                        class="rounded-xl aspect-video"
+                        height={article.coverImage.height}
+                        src={article.coverImage.url}
+                        width={article.coverImage.width}
+                        widths={[350, 500]}
+                        sizes={`(max-width: 360px) 350px, (max-width: 720px) 500px`}
+                      />
                       <figcaption class="mt-3 flex flex-col flex-1">
                         <h3 class="text-body-md text-orange-200 mb-3 group-hover:underline">{article.title}</h3>
                         <p class="font-light text-ellipsis mb-3">{article.description}</p>

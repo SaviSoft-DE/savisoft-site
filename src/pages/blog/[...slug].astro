@@ -2,32 +2,7 @@
 import { marked } from 'marked';
 import { Picture } from 'astro:assets';
 import BlogPost from '../../layouts/BlogPost.astro';
-
-export interface Article {
-  body: {
-    html: string;
-    markdown: string;
-  };
-  coverImage: {
-    handle: string;
-    height: number;
-    fileName: string;
-    mimeType: string;
-    url: string;
-    width: number;
-  };
-  createdBy: {
-    name: string;
-  },
-  dateOverride: string;
-  description: string;
-  publishedBy: {
-    name: string;
-  },
-  slug: string;
-  stage: string;
-  title: string;
-}
+import { type Article } from '~/types/article';
 
 export async function getStaticPaths() {
   const query = `

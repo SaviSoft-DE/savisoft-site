@@ -11,10 +11,6 @@
 }
 
 @layer components {
-  .articleContent > p {
-    @apply mb-3;
-  }
-
   /* Button */
   .button {
     @apply text-body-sm md:text-[18px] py-3 px-14 w-full sm:w-auto inline-flex items-center justify-center rounded-xl no-underline cursor-pointer font-sans transition;
