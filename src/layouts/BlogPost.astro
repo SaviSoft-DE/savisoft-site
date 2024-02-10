@@ -25,17 +25,18 @@ const { title, description } = Astro.props;
       <BackgroundMask />
       <BreadCrumbs
         items={[
-          { label: 'Blog' , url: '/blog' },
           { label: title , url: '/blog/using-mdx' },
         ]}
       />
 
-      <div class="px-4 mb-6 lg:flex lg:gap-8">
-        <div class="mb-5 lg:w-[70%]">
+      <div class="px-4 mb-6 lg:flex lg:gap-12">
+        <!-- Blog Content -->
+        <div class="mb-5 lg:w-[68%]">
           <slot />
         </div>
 
-        <div class="lg:w-[30%] lg:relative">
+        <!-- Side bar -->
+        <div class="lg:w-[32%] lg:relative">
           <div class="py-5 max-w-[400px] lg:py-0 lg:sticky lg:top-4">
             <h3 class="text-green-400 text-h5 mb-2">Abonnieren Sie die Nachrichten</h3>
             <p class="text-gray-300">Geben Sie unten Ihre E-Mail-Adresse ein, um den Newsletter zu abonnieren</p>

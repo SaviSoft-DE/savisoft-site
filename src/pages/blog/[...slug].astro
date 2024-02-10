@@ -1,36 +1,18 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { marked } from 'marked';
+import { Picture } from 'astro:assets';
 import BlogPost from '../../layouts/BlogPost.astro';
-
-const query = `
-  query MyQuery {
-    article(where: {slug!: $slug}) {
-      coverImage {
-        height
-        url
-        width
-      }
-      createdBy {
-        name
-      }
-      dateOverride
-      description
-      slug
-      stage
-      title
-      body {
-        html
-      }
-    }
-  }
-`;
 
 export interface Article {
   body: {
     html: string;
+    markdown: string;
   };
   coverImage: {
+    handle: string;
     height: number;
+    fileName: string;
+    mimeType: string;
     url: string;
     width: number;
   };
@@ -39,35 +21,95 @@ export interface Article {
   },
   dateOverride: string;
   description: string;
+  publishedBy: {
+    name: string;
+  },
   slug: string;
   stage: string;
   title: string;
 }
 
-const response = await fetch(import.meta.env.HYGRAPH_ENDPOINT, {
-  method: 'POST',
-  headers: {
-   'Content-Type': 'application/json',
-   Accept: 'application/json',
-  },
-  body: JSON.stringify({ query }),
-});
-const json = await response.json();
-const articles: Article = json.data?.articles;
+export async function getStaticPaths() {
+  const query = `
+    query Articles {
+      articles {
+        title
+        stage
+        slug
+        publishedBy {
+          name
+        }
+        description
+        dateOverride
+        coverImage {
+          width
+          url
+          mimeType
+          height
+          handle
+          fileName
+        }
+        body {
+          html
+          markdown
+        }
+      }
+    }
+  `;
+
+  const response = await fetch(
+    import.meta.env.HYGRAPH_ENDPOINT,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ query }),
+    }
+  );
+
+  const json: { data?: { articles: Article[] } } = await response.json();
+
+  const paths = json.data?.articles.map((article) => ({
+
+    params: { slug: article.slug },
+    props: { article },
+  }));
+
+  return paths;
+}
+
+const { article } = Astro.props
 ---
 
-<BlogPost description="blog" title="blog">
-  <div>
-    <img class="aspect-video rounded-3xl mb-4" src="https://source.unsplash.com/random/900×700/?law" />
-    <p class="mb-2">Deutschland leidet aufgrund des demografischen Wandels und des Eintritts der Babyboomer-Generation in das Rentenalter unter einem akuten Fachkräftemangel. Dadurch kommt es in fast allen Berufsgruppen zu einem Mangel an qualifiziertem Personal, der der Wirtschaft zunehmend Chancen zur Erholung nimmt. Im Jahr 2022 gaben 72,7 % der befragten Unternehmen an, einen Fachkräftemangel zu haben.</p>
+<BlogPost description={article.description} title={article.title}>
+  <article class="prose max-w-none prose-h1:text-green-400 prose-h2:text-green-400 prose-h3:text-green-400 prose-a:text-green-400 prose-img:rounded-3xl prose-img:aspect-video">
+    <header class="no-prose">
+      <div class="coverImageContainer">
+        <Picture
+          alt={article.title}
+          class="aspect-video rounded-3xl"
+          formats={['avif', 'webp']}
+          height={article.coverImage.height}
+          src={article.coverImage.url}
+          width={article.coverImage.width}
+          widths={[350, 500, 800]}
+          sizes={`(max-width: 360px) 350px, (max-width: 720px) 500px, 800px`}
+        />
+      </div>
+      <h1>{article.title}</h1>
 
-    <p class="mb-2">Deutschland leidet aufgrund des demografischen Wandels und des Eintritts der Babyboomer-Generation in das Rentenalter unter einem akuten Fachkräftemangel. Dadurch kommt es in fast allen Berufsgruppen zu einem Mangel an qualifiziertem Personal, der der Wirtschaft zunehmend Chancen zur Erholung nimmt. Im Jahr 2022 gaben 72,7 % der befragten Unternehmen an, einen Fachkräftemangel zu haben.</p>
-    <p class="mb-2">Deutschland leidet aufgrund des demografischen Wandels und des Eintritts der Babyboomer-Generation in das Rentenalter unter einem akuten Fachkräftemangel. Dadurch kommt es in fast allen Berufsgruppen zu einem Mangel an qualifiziertem Personal, der der Wirtschaft zunehmend Chancen zur Erholung nimmt. Im Jahr 2022 gaben 72,7 % der befragten Unternehmen an, einen Fachkräftemangel zu haben.</p>
+      <p class="text-gray-200">{article.dateOverride}</p>
+    </header>
 
-    <img class="aspect-video rounded-3xl mb-4" src="https://source.unsplash.com/random/900×700/?law" />
-
-    <h3 class="text-green-400 text-h4 mb-3">1. Lorem, ipsum dolor.</h3>
-    <p class="mb-2">Deutschland leidet aufgrund des demografischen Wandels und des Eintritts der Babyboomer-Generation in das Rentenalter unter einem akuten Fachkräftemangel. Dadurch kommt es in fast allen Berufsgruppen zu einem Mangel an qualifiziertem Personal, der der Wirtschaft zunehmend Chancen zur Erholung nimmt. Im Jahr 2022 gaben 72,7 % der befragten Unternehmen an, einen Fachkräftemangel zu haben.</p>
-    <p class="mb-2">Deutschland leidet aufgrund des demografischen Wandels und des Eintritts der Babyboomer-Generation in das Rentenalter unter einem akuten Fachkräftemangel. Dadurch kommt es in fast allen Berufsgruppen zu einem Mangel an qualifiziertem Personal, der der Wirtschaft zunehmend Chancen zur Erholung nimmt. Im Jahr 2022 gaben 72,7 % der befragten Unternehmen an, einen Fachkräftemangel zu haben.</p>
-  </div>
+    <div set:html={marked(article.body.markdown)} />
+  </article>
 </BlogPost>
+
+<style>
+  .coverImageContainer {
+    @apply rounded-3xl;
+    background-image: radial-gradient(circle, #ebf5f38b , #56dc8c5b);
+  }
+</style>

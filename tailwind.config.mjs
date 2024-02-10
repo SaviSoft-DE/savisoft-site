@@ -18,7 +18,6 @@ export default {
       borderWidth: {
         1: "1px" /** 1px */,
       },
-
       colors: {
         /** Navigation, Hex: #000000 */
         black: "rgb(0, 0, 0, <alpha-value>)",
@@ -64,6 +63,18 @@ export default {
           100: "rgb(255, 194, 181, <alpha-value>)",
         },
       },
+      typography: (theme) => ({
+        DEFAULT: {
+          css: {
+            picture: {
+              marginTop: "0 !important",
+            },
+            ".accent": {
+              color: "#2BB49B",
+            },
+          },
+        },
+      }),
     },
     fontSize: {
       // 1rem = 16px
@@ -106,5 +117,6 @@ export default {
       button: ["0.75rem", { lineHeight: "1rem", fontWeight: "700" }],
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
+  safelist: ["mb-3"],
 };

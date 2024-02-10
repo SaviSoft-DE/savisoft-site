@@ -54,7 +54,6 @@ const response = await fetch(import.meta.env.HYGRAPH_ENDPOINT, {
 export type ArticleResourceConnection = ResourceConnection<ArticlePreview, 'articles', 'article'>;
 const json: { data?: ArticleResourceConnection } = await response.json();
 const articles = json.data?.page.articles;
-export const prerender = true;
 ---
 
 <DefaultLayout
@@ -155,17 +154,19 @@ export const prerender = true;
             <div class="embla__container">
               {articles?.map(({ article }) => (
                 <div class="embla__slide">
-                  <figure class="bg-white p-4 rounded-3xl h-full flex flex-col">
-                    <img class="rounded-xl aspect-video" src={article.coverImage.url} alt="Blog 1" />
-                    <figcaption class="mt-3 flex flex-col flex-1">
-                      <h3 class="text-body-md text-orange-200 mb-3">{article.title}</h3>
-                      <p class="font-light text-ellipsis mb-3">{article.description}</p>
-                      <div class="flex items-center justify-between mt-auto">
-                        <p class="text-gray-300 text-body-xs">{article.dateOverride}</p>
-                        <p class="text-green-400 text-body-xs">{article.createdBy.name}</p>
-                      </div>
-                    </figcaption>
-                  </figure>
+                  <a class="no-underline group" href={`/blog/${article.slug}`}>
+                    <figure class="bg-white p-4 rounded-3xl h-full flex flex-col">
+                      <img class="rounded-xl aspect-video" src={article.coverImage.url} alt="Blog 1" />
+                      <figcaption class="mt-3 flex flex-col flex-1">
+                        <h3 class="text-body-md text-orange-200 mb-3 group-hover:underline">{article.title}</h3>
+                        <p class="font-light text-ellipsis mb-3">{article.description}</p>
+                        <div class="flex items-center justify-between mt-auto">
+                          <p class="text-gray-300 text-body-xs">{article.dateOverride}</p>
+                          <p class="text-green-400 text-body-xs">{article.createdBy.name}</p>
+                        </div>
+                      </figcaption>
+                    </figure>
+                  </a>
                 </div>
               ))}
             </div>
