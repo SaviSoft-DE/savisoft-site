@@ -1,0 +1,65 @@
+---
+const words = [
+  "Effizienz auf Knopfdruck",
+  "Digitales Potenzial entfesseln",
+  "Sicherheit gepaart mit Simplizität",
+  "Innovieren, Integrieren, Inspirieren Ihr Tor zur digitalen Exzellenz",
+  "Klarheit bei jedem Klick",
+  "Intuitive Innovation, intelligentes Design",
+  "Sicher einfach, einfach sicher",
+  "Effizienz in Ihrem Fallmanagement",
+  "Der digitale Vorsprung für den Verfahrensbeistand",
+  "Ihr Verbündeter im Familienrecht",
+];
+---
+
+<div
+  class="bg-pink-100 text-white text-body-xs font-medium p-3 mareque-scroller"
+>
+  <div class="mareque-scroller__inner">
+    {
+      words.map((word) => (
+        <div class="flex flex-row items-center gap-2 whitespace-nowrap">
+          <p>{word}</p>
+          <svg
+            width="26"
+            height="25"
+            viewBox="0 0 26 25"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15.3283 12.4977C16.4743 13.6029 17.6215 14.7068 18.7698 15.8094C18.9533 15.9855 19.0865 16.1346 19.1693 16.2569C19.7333 17.0868 19.7088 18.1885 19.0925 19.0029C19.0078 19.1145 18.8484 19.2829 18.6142 19.5081C17.3716 20.7019 16.1295 21.8963 14.8879 23.0911C14.6579 23.3122 14.4816 23.4648 14.3588 23.5488C13.5139 24.1261 12.375 24.1484 11.5235 23.6071C11.3891 23.5215 11.2135 23.3744 10.9966 23.1659C9.75254 21.9696 8.50823 20.7737 7.26366 19.5779C7.0372 19.3602 6.88112 19.1935 6.79543 19.0778C6.18314 18.2499 6.19424 17.1072 6.82728 16.2706C6.91178 16.1589 7.0712 15.9903 7.30552 15.765C8.42946 14.6853 9.54997 13.6072 10.667 12.5309C10.6788 12.5196 10.6788 12.5083 10.6671 12.497C9.44564 11.3232 8.22985 10.1538 7.01969 8.98893C6.96035 8.93187 6.88799 8.83615 6.80261 8.70176C6.27899 7.87678 6.2938 6.83306 6.88589 6.02486C6.97245 5.90666 7.13062 5.73709 7.36041 5.51613C8.69385 4.23207 10.0283 2.94897 11.3637 1.66682C11.5086 1.52753 11.7043 1.39796 11.9509 1.27811C12.5539 0.984735 13.1715 0.923732 13.8036 1.09509C14.0461 1.16074 14.2733 1.26173 14.4852 1.39807C14.613 1.47993 14.7881 1.62783 15.0106 1.84177C16.2692 3.05133 17.5275 4.26121 18.7855 5.47141C19.0037 5.68122 19.1571 5.85034 19.2456 5.97878C19.8098 6.79433 19.7909 7.88877 19.193 8.70206C19.1059 8.82074 18.9477 8.99015 18.7185 9.2103C17.5875 10.2962 16.4576 11.3831 15.3287 12.4711C15.3195 12.48 15.3194 12.4888 15.3283 12.4977ZM12.9705 14.7119L11.7494 13.5377C11.7479 13.5362 11.7458 13.5354 11.7436 13.5354C11.7415 13.5354 11.7394 13.5363 11.7379 13.5378C10.6247 14.6081 9.51123 15.6788 8.39753 16.7496C8.1674 16.9709 8.02478 17.1327 7.96966 17.235C7.84304 17.4696 7.82676 17.7249 7.92084 18.001C7.96755 18.1379 8.02066 18.2351 8.08017 18.2927C9.42473 19.5858 10.7695 20.8788 12.1144 22.1717C12.2454 22.2977 12.3486 22.3814 12.4239 22.4229C12.709 22.5798 13.0775 22.5845 13.3712 22.4413C13.4717 22.3921 13.6104 22.2825 13.7873 22.1128C15.0714 20.8787 16.3551 19.6444 17.6383 18.4099C17.7734 18.28 17.8624 18.1827 17.9052 18.118C18.0939 17.8326 18.1128 17.4611 17.9595 17.1655C17.9128 17.0753 17.8186 16.9622 17.6771 16.8262C16.5326 15.725 15.3886 14.6249 14.2452 13.5258C14.2433 13.5239 14.2406 13.5228 14.2378 13.5229C14.235 13.5229 14.2322 13.524 14.2302 13.5259L12.997 14.7117C12.9881 14.7202 12.9793 14.7203 12.9705 14.7119Z"
+              fill="white"
+            />
+          </svg>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const scrollers = document.querySelectorAll(".mareque-scroller");
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addAnimation();
+  }
+
+  function addAnimation() {
+    scrollers.forEach((scroller) => {
+      scroller.setAttribute("data-animated", "true");
+
+      const scrollerInner = scroller.querySelector(".mareque-scroller__inner");
+      if (!scrollerInner) {
+        return;
+      }
+      const scrollerContent = Array.from(scrollerInner.children);
+      scrollerContent.forEach((item) => {
+        const duplicatedItem = item.cloneNode(true) as Element;
+        duplicatedItem.setAttribute("aria-hidden", "true");
+        scrollerInner.appendChild(duplicatedItem);
+      });
+    });
+  }
+</script>
