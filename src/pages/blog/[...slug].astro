@@ -64,7 +64,7 @@ const { article } = Astro.props
       <div class="coverImageContainer">
         <Picture
           alt={article.title}
-          class="aspect-video rounded-3xl"
+          class="aspect-video rounded-3xl object-cover"
           formats={['avif', 'webp']}
           height={article.coverImage.height}
           src={article.coverImage.url}
