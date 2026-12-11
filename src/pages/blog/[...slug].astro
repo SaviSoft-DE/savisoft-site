@@ -78,7 +78,7 @@ const { article } = Astro.props
       <p class="text-gray-200">{article.dateOverride}</p>
     </header>
 
-    <div set:html={marked(article.body.markdown)} />
+    <div class="bg-white rounded-3xl p-6 md:p-8 lg:p-10 mt-6" set:html={marked(article.body.markdown)} />
   </article>
 </BlogPost>
 

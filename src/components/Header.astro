@@ -31,7 +31,15 @@ import HeaderLink from './HeaderLink.astro';
     </h2>
 
     <nav class="hidden md:flex flex-row gap-6">
-      <HeaderLink dark href="https://www.savicase.de">SaviCase</HeaderLink>
+      <HeaderLink dark href="https://www.savicase.de" target="_blank" rel="noopener noreferrer">
+        <span class="inline-flex items-center gap-1">
+          SaviCase
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </HeaderLink>
       <!-- <HeaderLink dark href="/savi-box">SaviBox</HeaderLink> -->
       <!-- <HeaderLink dark href="/faqs">FAQs</HeaderLink> -->
     </nav>

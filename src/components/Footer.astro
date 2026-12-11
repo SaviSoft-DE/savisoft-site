@@ -7,10 +7,10 @@ const today = new Date();
     <div class="lg:flex lg:gap-10 xl:gap-36">
       <div class="mb-8 lg:w-[55%]">
         <h3 class="text-h3 mb-2">Kontakt und Support</h3>
-        <form class="mt-4 mb-7 max-w-screen-xsm">
+        <form id="contact-form" class="mt-4 mb-7 max-w-screen-xsm">
           <div class="flex">
-            <input class="text-body-sm text-gray-500 py-3 px-4 rounded-l-full flex-1 focus-visible:outline-orange-200" type="email" id="email" name="email" placeholder="Geben Sie Ihre E-Mail-Adresse ein"/>
-            <button class="bg-orange-200 hover:bg-orange-200/85 px-4 rounded-r-full" type="submit">
+            <input class="text-body-sm text-gray-500 py-3 px-4 rounded-l-full flex-1 focus-visible:outline-orange-200" type="email" id="email" name="email" placeholder="Geben Sie Ihre E-Mail-Adresse ein" required/>
+            <button class="bg-orange-200 hover:bg-orange-200/85 px-4 rounded-r-full" type="submit" aria-label="Kontakt senden">
               <svg
                 width="25"
                 height="16"
@@ -28,25 +28,19 @@ const today = new Date();
         </form>
 
         <div class="flex items-center gap-3">
-          <a href="#" class="no-underline group">
+          <a href="https://www.instagram.com/savisoft.chris/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="no-underline group">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
               <path d="M17.1594 0C25.3217 0 32 6.67829 32 14.8406V17.1594C32 25.3217 25.3217 32 17.1594 32H14.8406C6.67829 32 0 25.3217 0 17.1594V14.8406C0 6.67829 6.67829 0 14.8406 0H17.1594ZM16.2917 8.04289L16.0853 8.04263C14.3659 8.04263 12.6466 8.09946 12.6466 8.09946C10.1353 8.09946 8.09946 10.1353 8.09946 12.6465C8.09946 12.6465 8.04726 14.1229 8.04291 15.7076L8.04263 15.9147C8.04263 17.689 8.09946 19.524 8.09946 19.524C8.09946 22.0352 10.1353 24.0711 12.6466 24.0711C12.6466 24.0711 14.2541 24.1279 15.9148 24.1279C17.689 24.1279 19.5808 24.0711 19.5808 24.0711C22.0921 24.0711 24.0711 22.0921 24.0711 19.5808C24.0711 19.5808 24.1279 17.7665 24.1279 16.0284L24.1268 15.6205C24.1191 14.0611 24.071 12.5897 24.071 12.5897C24.071 10.0784 22.0921 8.09946 19.5808 8.09946C19.5808 8.09946 17.9439 8.04708 16.2917 8.04289ZM16.0853 9.49026C17.4952 9.49026 19.3029 9.53689 19.3029 9.53689C21.3621 9.53689 22.6336 10.8083 22.6336 12.8676C22.6336 12.8676 22.6802 14.6444 22.6802 16.0386C22.6802 17.4638 22.6336 19.3028 22.6336 19.3028C22.6336 21.3621 21.3621 22.6335 19.3029 22.6335C19.3029 22.6335 17.7042 22.6727 16.3171 22.6792L15.9454 22.6801C14.5837 22.6801 12.9245 22.6335 12.9245 22.6335C10.8652 22.6335 9.53693 21.3052 9.53693 19.246C9.53693 19.246 9.4903 17.4003 9.4903 15.9454C9.4903 14.5836 9.53693 12.8676 9.53693 12.8676C9.53693 10.8083 10.8653 9.53689 12.9245 9.53689C12.9245 9.53689 14.6753 9.49026 16.0853 9.49026ZM16.0852 11.9653C13.8099 11.9653 11.9653 13.8098 11.9653 16.0852C11.9653 18.3605 13.8099 20.2051 16.0852 20.2051C18.3606 20.2051 20.2051 18.3605 20.2051 16.0852C20.2051 13.8098 18.3606 11.9653 16.0852 11.9653ZM16.0852 13.4043C17.5658 13.4043 18.7661 14.6046 18.7661 16.0852C18.7661 17.5658 17.5658 18.7661 16.0852 18.7661C14.6046 18.7661 13.4043 17.5658 13.4043 16.0852C13.4043 14.6046 14.6046 13.4043 16.0852 13.4043ZM20.4022 10.822C19.8525 10.822 19.4068 11.2699 19.4068 11.8224C19.4068 12.3749 19.8525 12.8228 20.4022 12.8228C20.952 12.8228 21.3977 12.3749 21.3977 11.8224C21.3977 11.2699 20.952 10.822 20.4022 10.822Z" fill="white" class="transition group-hover:fill-orange-200"/>
             </svg>
           </a>
 
-          <a href="" class="no-underline group">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <path d="M22.5413 9.57769C22.5477 9.57769 22.5562 9.57769 22.5647 9.57769C22.7867 9.57769 22.9928 9.64675 23.1618 9.76574L23.1586 9.76361C23.2818 9.87092 23.3647 10.0218 23.3849 10.1918V10.195C23.4061 10.3246 23.4178 10.4733 23.4178 10.6252C23.4178 10.6943 23.4157 10.7623 23.4104 10.8303V10.8207C23.1713 13.3376 22.1344 19.4412 21.6074 22.2587C21.3843 23.4518 20.9456 23.8513 20.5206 23.8895C19.5973 23.9756 18.8961 23.2797 18.0016 22.6932C16.6013 21.7742 15.8098 21.2027 14.451 20.307C12.8797 19.2733 13.8985 18.7028 14.7931 17.7742C15.0279 17.5299 19.098 13.8274 19.1777 13.4916C19.1819 13.4714 19.1841 13.4491 19.1841 13.4258C19.1841 13.3429 19.1533 13.2675 19.1033 13.2101C19.0481 13.174 18.979 13.1538 18.9068 13.1538C18.859 13.1538 18.8133 13.1633 18.7708 13.1793L18.7729 13.1782C18.6327 13.2101 16.3959 14.6883 12.0627 17.6128C11.5899 17.9857 10.9928 18.2215 10.3426 18.2491H10.3363C9.41514 18.1376 8.57902 17.9325 7.78539 17.6404L7.86401 17.6659C6.86746 17.3408 6.07596 17.1697 6.14396 16.6194C6.18008 16.3332 6.57459 16.0404 7.32749 15.7408C11.9653 13.7201 15.058 12.3881 16.6056 11.745C18.3129 10.8388 20.2922 10.093 22.3734 9.60956L22.5402 9.57663L22.5413 9.57769ZM15.9628 0C7.14263 0.0212483 0 7.17663 0 16C0 24.8361 7.16282 32 16 32C24.8372 32 32 24.8372 32 16C32 7.17663 24.8574 0.0212483 16.0393 0H16.0372C16.0124 0 15.9876 0 15.9628 0Z" fill="white" class="transition group-hover:fill-orange-200"/>
-            </svg>
-          </a>
-
-          <a href="" class="no-underline group">
+          <a href="https://www.facebook.com/profile.php?id=61573231243933" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="no-underline group">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
               <path d="M16 0C7.1625 0 0 7.1625 0 16C0 24.8375 7.1625 32 16 32C24.8375 32 32 24.8375 32 16C32 7.1625 24.8375 0 16 0ZM19.5312 13.2875L19.35 15.6812H16.8937V23.9938H13.7937V15.6812H12.1375V13.2875H13.7937V11.6812C13.7937 10.975 13.8125 9.88125 14.325 9.2C14.8687 8.48125 15.6125 7.99375 16.8937 7.99375C18.9812 7.99375 19.8563 8.29375 19.8563 8.29375L19.4438 10.7437C19.4438 10.7437 18.7562 10.5438 18.1125 10.5438C17.4687 10.5438 16.8937 10.775 16.8937 11.4188V13.2875H19.5312Z" fill="white" class="transition group-hover:fill-orange-200"/>
             </svg>
           </a>
 
-          <a href="" class="no-underline group">
+          <a href="https://www.linkedin.com/company/savisoft-gmbh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="no-underline group">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
               <path d="M16 0C7.1625 0 0 7.1625 0 16C0 24.8375 7.1625 32 16 32C24.8375 32 32 24.8375 32 16C32 7.1625 24.8375 0 16 0ZM11.525 22.6938H8.40625V12.7125H11.525V22.6938ZM9.88125 11.4625H9.85625C8.725 11.4625 7.99375 10.7 7.99375 9.73125C7.99375 8.74375 8.75 8 9.9 8C11.05 8 11.7563 8.74375 11.7812 9.73125C11.7875 10.6938 11.0563 11.4625 9.88125 11.4625ZM24 22.6938H20.4625V17.5312C20.4625 16.1812 19.9125 15.2563 18.6938 15.2563C17.7625 15.2563 17.2437 15.8813 17.0063 16.4813C16.9188 16.6938 16.9312 16.9937 16.9312 17.3V22.6938H13.425C13.425 22.6938 13.4688 13.5437 13.425 12.7125H16.9312V14.2812C17.1375 13.5938 18.2563 12.6187 20.0438 12.6187C22.2625 12.6187 24 14.0562 24 17.1437V22.6938Z" fill="white" class="transition group-hover:fill-orange-200"/>
             </svg>
@@ -98,4 +92,75 @@ const today = new Date();
     </div>
   </div>
 </footer>
+
+<div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+  <div id="contact-modal-backdrop" class="absolute inset-0 bg-black/60"></div>
+  <div class="relative bg-white text-gray-500 rounded-2xl w-full max-w-md p-6 shadow-xl">
+    <button id="contact-modal-close" type="button" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600" aria-label="Schliessen">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6L6 18"/>
+        <path d="M6 6l12 12"/>
+      </svg>
+    </button>
+    <h4 id="contact-modal-title" class="text-h5 mb-2 text-green-600">Nachricht senden</h4>
+    <p class="text-body-sm mb-4">Geben Sie Ihre Nachricht ein. Sie wird an <span class="font-medium">admin@savisoft.de</span> gesendet.</p>
+    <form id="contact-modal-form" class="flex flex-col gap-3">
+      <label class="text-body-xs font-medium" for="contact-modal-email">E-Mail</label>
+      <input id="contact-modal-email" name="email" type="email" required class="text-body-sm py-2 px-3 rounded-lg border border-gray-200 focus-visible:outline-orange-200"/>
+      <label class="text-body-xs font-medium" for="contact-modal-message">Nachricht</label>
+      <textarea id="contact-modal-message" name="message" rows="5" required class="text-body-sm py-2 px-3 rounded-lg border border-gray-200 focus-visible:outline-orange-200"></textarea>
+      <button type="submit" class="button button-primary self-end mt-2">Senden</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const emailInput = document.getElementById('email') as HTMLInputElement | null;
+  const modal = document.getElementById('contact-modal');
+  const modalEmail = document.getElementById('contact-modal-email') as HTMLInputElement | null;
+  const modalMessage = document.getElementById('contact-modal-message') as HTMLTextAreaElement | null;
+  const modalForm = document.getElementById('contact-modal-form') as HTMLFormElement | null;
+  const modalClose = document.getElementById('contact-modal-close');
+  const modalBackdrop = document.getElementById('contact-modal-backdrop');
+
+  const openModal = () => {
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.documentElement.classList.add('overflow-y-hidden');
+    modalMessage?.focus();
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.documentElement.classList.remove('overflow-y-hidden');
+  };
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!emailInput?.value) return;
+    if (modalEmail) modalEmail.value = emailInput.value;
+    openModal();
+  });
+
+  modalClose?.addEventListener('click', closeModal);
+  modalBackdrop?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  modalForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = modalEmail?.value?.trim() ?? '';
+    const message = modalMessage?.value?.trim() ?? '';
+    if (!email || !message) return;
+    const subject = encodeURIComponent(`Kontaktanfrage von ${email}`);
+    const body = encodeURIComponent(`Von: ${email}\n\n${message}`);
+    window.location.href = `mailto:admin@savisoft.de?subject=${subject}&body=${body}`;
+    closeModal();
+  });
+</script>
 

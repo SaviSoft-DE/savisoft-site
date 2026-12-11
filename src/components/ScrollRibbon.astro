@@ -11,15 +11,22 @@ const words = [
   "Der digitale Vorsprung für den Verfahrensbeistand",
   "Ihr Verbündeter im Familienrecht",
 ];
+
+// Duplicate server-side so animation loops seamlessly without JS.
+const items = [
+  ...words.map((word) => ({ word, ariaHidden: false })),
+  ...words.map((word) => ({ word, ariaHidden: true })),
+];
 ---
 
-<div
-  class="bg-pink-100 text-white text-body-xs font-medium p-3 mareque-scroller"
->
+<div class="bg-pink-100 text-white text-body-xs font-medium p-3 mareque-scroller">
   <div class="mareque-scroller__inner">
     {
-      words.map((word) => (
-        <div class="flex flex-row items-center gap-2 whitespace-nowrap">
+      items.map(({ word, ariaHidden }) => (
+        <div
+          class="flex flex-row items-center gap-2 whitespace-nowrap"
+          aria-hidden={ariaHidden ? "true" : undefined}
+        >
           <p>{word}</p>
           <svg
             width="26"
@@ -39,27 +46,42 @@ const words = [
   </div>
 </div>
 
-<script>
-  const scrollers = document.querySelectorAll(".mareque-scroller");
-
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    addAnimation();
+<style is:global>
+  @keyframes mareque-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(calc(-50% - 0.25rem), 0, 0);
+    }
   }
 
-  function addAnimation() {
-    scrollers.forEach((scroller) => {
-      scroller.setAttribute("data-animated", "true");
-
-      const scrollerInner = scroller.querySelector(".mareque-scroller__inner");
-      if (!scrollerInner) {
-        return;
-      }
-      const scrollerContent = Array.from(scrollerInner.children);
-      scrollerContent.forEach((item) => {
-        const duplicatedItem = item.cloneNode(true) as Element;
-        duplicatedItem.setAttribute("aria-hidden", "true");
-        scrollerInner.appendChild(duplicatedItem);
-      });
-    });
+  .mareque-scroller {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(
+      90deg,
+      transparent,
+      white 6%,
+      white 94%,
+      transparent
+    );
+    mask: linear-gradient(90deg, transparent, white 6%, white 94%, transparent);
   }
-</script>
+
+  .mareque-scroller__inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: max-content;
+    animation: mareque-scroll 30s linear infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mareque-scroller__inner {
+      animation: none;
+    }
+  }
+</style>
